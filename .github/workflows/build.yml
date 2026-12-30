@@ -9,13 +9,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-      - name: Unzip and build
-        run: |
-          unzip -o chess-mod.zip
-          cd chess-mod
-          chmod +x gradlew
-          ./gradlew build
+      - run: chmod +x gradlew && ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
-          name: chess-mod-jar
-          path: chess-mod/build/libs/*.jar
+          name: chess-mod
+          path: build/libs/*.jar
